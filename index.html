@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Ideal Type ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  padding: 0;
+  background: black;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  overflow: hidden;
+}
+
+.container {
+  margin-top: 15%;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  border-radius: 10px;
+  border: none;
+  background: pink;
+  cursor: pointer;
+}
+
+#reveal {
+  display: none;
+  margin-top: 40px;
+}
+
+img {
+  width: 260px;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 0 20px pink;
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  color: pink;
+  font-size: 20px;
+  animation: floatUp 5s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {transform: translateY(0); opacity:1;}
+  100% {transform: translateY(-800px); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" src="music.mp3"></audio>
+
+<div class="container">
+  <h1>Do you wanna know my ideal type? ❤️</h1>
+  <button onclick="start()">Click to Reveal</button>
+
+  <div id="reveal">
+    <h2 id="typing"></h2>
+
+    <div id="final" style="display:none;">
+      <h1>This is my ideal type 💖</h1>
+      <img src="mahi.jpg">
+      <h2 id="message"></h2>
+    </div>
+  </div>
+</div>
+
+<script>
+function start() {
+  document.getElementById("reveal").style.display = "block";
+  document.getElementById("music").play();
+
+  typeText("Analyzing my ideal type...", "typing", 50, () => {
+    setTimeout(() => {
+      document.getElementById("typing").style.display = "none";
+      document.getElementById("final").style.display = "block";
+
+      document.getElementById("message").innerHTML = "Happy Birthday Mahi ❤️ You are my everything.";
+      createHearts();
+    }, 1500);
+  });
+}
+
+function typeText(text, elementId, speed, callback) {
+  let i = 0;
+  let element = document.getElementById(elementId);
+  element.innerHTML = "";
+
+  let interval = setInterval(() => {
+    element.innerHTML += text.charAt(i);
+    i++;
+    if (i >= text.length) {
+      clearInterval(interval);
+      if (callback) callback();
+    }
+  }, speed);
+}
+
+function createHearts() {
+  setInterval(() => {
+    let heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.bottom = "0px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
